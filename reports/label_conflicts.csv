@@ -1,0 +1,9 @@
+group_id,kind,dhash_distance,pixel_mae,path_a,class_a,split_a,path_b,class_b,split_b,cross_split,cross_class
+G00365,near,4,0.00194,archive/Testing/glioma/Te-gl_68.jpg,glioma,test,archive/Training/meningioma/Tr-me_458.jpg,meningioma,train,True,True
+G00365,near,4,0.00194,archive/Testing/glioma/Te-gl_68.jpg,glioma,test,archive/Testing/meningioma/Te-me_96.jpg,meningioma,test,False,True
+G00365,near,3,0.00203,archive/Testing/glioma/Te-gl_68.jpg,glioma,test,archive/Testing/meningioma/Te-me_61.jpg,meningioma,test,False,True
+G00365,near,3,0.00203,archive/Testing/glioma/Te-gl_68.jpg,glioma,test,archive/Training/meningioma/Tr-me_714.jpg,meningioma,train,True,True
+G00365,near,7,0.00397,archive/Testing/glioma/Te-gl_68.jpg,glioma,test,archive/Training/meningioma/Tr-me_468.jpg,meningioma,train,True,True
+G00365,near,7,0.00397,archive/Testing/glioma/Te-gl_68.jpg,glioma,test,archive/Testing/meningioma/Te-me_50.jpg,meningioma,test,False,True
+G00068,near,4,0.00426,archive/Testing/glioma/Te-gl_160.jpg,glioma,test,archive/Testing/meningioma/Te-me_159.jpg,meningioma,test,False,True
+G00068,near,4,0.00426,archive/Testing/glioma/Te-gl_160.jpg,glioma,test,archive/Training/meningioma/Tr-me_1122.jpg,meningioma,val,True,True

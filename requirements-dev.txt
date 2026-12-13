@@ -1,0 +1,4 @@
+# Extra tools only needed to build/run the notebook (not needed for training)
+nbformat
+nbclient
+ipykernel

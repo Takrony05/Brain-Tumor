@@ -1,0 +1,13 @@
+split,class_name,class_index,raw_images,removed_images,final_images
+train,glioma,0,1260,4,1256
+train,meningioma,1,1260,188,1072
+train,notumor,2,1260,730,530
+train,pituitary,3,1260,40,1220
+val,glioma,0,140,1,139
+val,meningioma,1,140,28,112
+val,notumor,2,140,79,61
+val,pituitary,3,140,6,134
+test,glioma,0,400,0,400
+test,meningioma,1,400,103,297
+test,notumor,2,400,0,400
+test,pituitary,3,400,0,400

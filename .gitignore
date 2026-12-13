@@ -1,0 +1,27 @@
+# Raw data (never commit datasets)
+archive/
+archive.zip
+share/
+
+# Generated / prepared data
+data/processed/
+data/manifest.csv
+data/quarantine.csv
+data/fingerprints.csv
+data/duplicate_groups.csv
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# TensorFlow / caches
+.keras/
+*.h5
+*.keras
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

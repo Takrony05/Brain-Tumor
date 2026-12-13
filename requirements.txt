@@ -1,0 +1,13 @@
+# Core data / preprocessing
+numpy
+pandas
+pillow
+scikit-learn
+tqdm
+
+# Visualization
+matplotlib
+seaborn
+
+# Deep learning
+tensorflow-cpu

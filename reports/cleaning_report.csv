@@ -1,0 +1,17 @@
+metric,value
+total_images,7200
+corrupted,0
+synthetic_augmented_copies,203
+duplicate_groups,599
+images_in_duplicate_groups,1725
+duplicate_pairs,2342
+exact_duplicate_pairs,227
+cross_split_pairs,1069
+cross_class_pairs,8
+groups_spanning_train_test,372
+duplicates_inside_test,272
+removed_from_train_val,567
+removed_within_train,409
+pairs_mae_below_0.01,2169
+pairs_mae_below_0.02,2342
+pairs_mae_below_0.05,2342
