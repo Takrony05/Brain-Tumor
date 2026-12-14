@@ -232,3 +232,24 @@ shim used by the model notebooks, `notebooks/` holds the documented walkthrough.
   split and the same `class_indices.json` order.
 * GPU note: native Windows TensorFlow is CPU-only; the GTX 1650 (4 GB) needs WSL2 or Colab for
   GPU training. The data pipeline itself runs fine on CPU.
+
+---
+
+## Models and evaluation (Ashraf)
+
+| File | What it does |
+|---|---|
+| `src/brain_tumor/transfer_learning.py` | MobileNetV2 (ImageNet) → GAP → Dropout(0.3) → Dense(4). Phase 1 trains the head with the backbone frozen (Adam 1e-3); phase 2 fine-tunes layers 100+ (Adam 1e-5, BatchNorm kept frozen). Best `val_loss` over both phases is saved to `models/mobilenetv2.keras` + `models/mobilenetv2.json`. |
+| `src/brain_tumor/evaluate.py` | One evaluation for **every** model on the same 1,497 test images: accuracy, per-class and macro precision/recall/F1, bootstrap 95% CIs, confusion matrices, misclassified images, a "unique scans" variant (duplicates counted once), and a McNemar test between models. |
+| `notebooks/03_transfer_learning.ipynb` | Colab-ready training notebook (downloads the prepared data from Drive). |
+| `notebooks/04_model_comparison.ipynb` | Colab-ready comparison of the custom CNN and MobileNetV2. |
+
+```bash
+python -m src.brain_tumor.transfer_learning                     # train (use a GPU / Colab)
+python -m src.brain_tumor.evaluate \
+    --model models/custom_cnn.keras=zero_one \
+    --model models/mobilenetv2.keras=mobilenet                    # compare
+```
+
+Each model must be evaluated with the normalization it was trained with (`=zero_one` / `=mobilenet`),
+or with a `<model>.json` next to it that has a `"normalize"` key. Results go to `results/evaluation/`.
