@@ -20,6 +20,7 @@ __pycache__/
 .keras/
 *.h5
 *.keras
+!models/cnn_baseline_100ep.keras
 
 # OS / editor
 .DS_Store
