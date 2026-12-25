@@ -239,7 +239,7 @@ shim used by the model notebooks, `notebooks/` holds the documented walkthrough.
 
 | File | What it does |
 |---|---|
-| `src/brain_tumor/transfer_learning.py` | MobileNetV2 (ImageNet) → GAP → Dropout(0.3) → Dense(4). Phase 1 trains the head with the backbone frozen (Adam 1e-3); phase 2 fine-tunes layers 100+ (Adam 1e-5, BatchNorm kept frozen). Best `val_loss` over both phases is saved to `models/mobilenetv2.keras` + `models/mobilenetv2.json`. |
+| `src/brain_tumor/transfer_learning.py` | MobileNetV2 (ImageNet) → GAP → Dropout(0.3) → Dense(4). Phase 1 trains the head with the backbone frozen (Adam 1e-3); phase 2 fine-tunes layers 100+ (Adam 1e-4, BatchNorm kept frozen). Best `val_loss` over both phases is saved to `models/mobilenetv2.keras` + `models/mobilenetv2.json`. |
 | `src/brain_tumor/evaluate.py` | One evaluation for **every** model on the same 1,497 test images: accuracy, per-class and macro precision/recall/F1, bootstrap 95% CIs, confusion matrices, misclassified images, a "unique scans" variant (duplicates counted once), and a McNemar test between models. |
 | `notebooks/03_transfer_learning.ipynb` | Colab-ready training notebook (downloads the prepared data from Drive). |
 | `notebooks/04_model_comparison.ipynb` | Colab-ready comparison of the custom CNN and MobileNetV2. |
@@ -247,9 +247,34 @@ shim used by the model notebooks, `notebooks/` holds the documented walkthrough.
 ```bash
 python -m src.brain_tumor.transfer_learning                     # train (use a GPU / Colab)
 python -m src.brain_tumor.evaluate \
-    --model models/custom_cnn.keras=zero_one \
+    --model models/cnn_baseline_100ep.keras=zero_one \
     --model models/mobilenetv2.keras=mobilenet                    # compare
 ```
 
 Each model must be evaluated with the normalization it was trained with (`=zero_one` / `=mobilenet`),
 or with a `<model>.json` next to it that has a `"normalize"` key. Results go to `results/evaluation/`.
+
+### Results
+
+Both models on the same 1,497 test images (`results/evaluation/`):
+
+| Model | Accuracy (95% CI) | Macro-F1 (95% CI) | Accuracy, unique scans |
+|---|---|---|---|
+| Custom CNN (`cnn_baseline_100ep`) | 81.2% (79.2–83.2) | 0.792 (0.770–0.814) | 81.3% |
+| MobileNetV2 | **91.4%** (89.9–92.8) | **0.909** (0.893–0.923) | 91.5% |
+
+| Recall per class | glioma | meningioma | notumor | pituitary |
+|---|---|---|---|---|
+| Custom CNN | 69.8% | 52.9% | 97.0% | 97.8% |
+| MobileNetV2 | 81.5% | 83.5% | 98.5% | 100.0% |
+
+* The difference is significant: MobileNetV2 alone is right on 170 images, the CNN alone on 17
+  (exact McNemar, p < 0.001).
+* **Missed tumours** (tumour predicted as `notumor`): 56 of 1,097 for MobileNetV2, 158 for the CNN.
+  This is the most important weakness of both models.
+* **Validation is optimistic.** MobileNetV2 scores 97.8% on validation and 91.4% on test; the CNN
+  92.6% and 81.2%. Validation was split at random from the `Training/` folder, so it resembles the
+  training images more than the test folder does. Quote the test numbers.
+* The fine-tuning learning rate was picked on validation (1e-4 vs 1e-5). The test set was
+  evaluated only once, after that choice.
+* One training run per model (seed 42), so run-to-run variation is not measured.

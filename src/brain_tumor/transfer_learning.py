@@ -6,7 +6,7 @@ Two-phase recipe:
    classification head is trained (higher learning rate, 1e-3).
 2. **Fine-tuning** - the top part of the backbone (from layer ``FINE_TUNE_AT``)
    is unfrozen and trained together with the head at a much lower learning rate
-   (1e-5), so the pretrained features are adapted, not destroyed.
+   (1e-4), so the pretrained features are adapted, not destroyed.
 
 The data comes from the shared loader with ``normalize="mobilenet"``
 (pixels already in [-1, 1]), so the model does NOT contain a rescaling layer.
@@ -57,7 +57,9 @@ MODEL_NAME = "mobilenetv2"
 FINE_TUNE_AT = 100
 
 HEAD_LR = 1e-3
-FINE_TUNE_LR = 1e-5
+# Chosen on validation: 1e-4 reached val_loss 0.090, 1e-5 stalled at 0.207
+# (ReduceLROnPlateau shrank it to almost zero before the model converged).
+FINE_TUNE_LR = 1e-4
 DROPOUT = 0.3
 
 

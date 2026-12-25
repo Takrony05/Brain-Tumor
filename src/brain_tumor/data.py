@@ -128,12 +128,14 @@ def make_datasets(
                 ds = ds.map(lambda x, y: (normalizer(x), y), num_parallel_calls=AUTOTUNE)
             else:
                 ds = ds.map(lambda x, y: (normalizer(x), y), num_parallel_calls=AUTOTUNE)
+        # Cache before augmenting: caching afterwards would replay the same
+        # augmented images every epoch.
+        if cache:
+            ds = ds.cache()
         if is_train and augmenter is not None:
             ds = ds.map(
                 lambda x, y: (augmenter(x, training=True), y), num_parallel_calls=AUTOTUNE
             )
-        if cache:
-            ds = ds.cache()
         datasets[split] = ds.prefetch(AUTOTUNE)
 
     return datasets["train"], datasets["val"], datasets["test"], names

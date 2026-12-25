@@ -7,7 +7,7 @@ Run (from the repo root)::
 
     # each model with the normalization it was trained with
     python -m src.brain_tumor.evaluate \
-        --model models/custom_cnn.keras=zero_one \
+        --model models/cnn_baseline_100ep.keras=zero_one \
         --model models/mobilenetv2.keras=mobilenet
 
 ``=normalize`` can be omitted when ``<model>.json`` next to the model file has

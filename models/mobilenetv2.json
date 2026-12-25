@@ -1,0 +1,29 @@
+{
+  "model": "mobilenetv2",
+  "normalize": "mobilenet",
+  "class_names": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "backbone_weights": "imagenet",
+  "fine_tune_at": 100,
+  "head_lr": 0.001,
+  "fine_tune_lr": 0.0001,
+  "batch_size": 32,
+  "augment": true,
+  "class_weights": true,
+  "epochs_run": {
+    "head": 15,
+    "fine_tune": 14
+  },
+  "best_val_loss": 0.08963779360055923,
+  "best_val_accuracy": 0.9775784611701965,
+  "seed": 42,
+  "tensorflow": "2.22.1"
+}

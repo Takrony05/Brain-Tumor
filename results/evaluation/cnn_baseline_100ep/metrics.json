@@ -1,0 +1,41 @@
+{
+  "model": "cnn_baseline_100ep",
+  "full": {
+    "n": 1497,
+    "accuracy": 0.811623246492986,
+    "macro_precision": 0.8146041889171334,
+    "macro_recall": 0.7934048821548823,
+    "macro_f1": 0.7916309972130234,
+    "weighted_precision": 0.8199375514188284,
+    "weighted_recall": 0.811623246492986,
+    "weighted_f1": 0.8037367463368922,
+    "accuracy_ci95": [
+      0.7915664662658651,
+      0.8323313293253173
+    ],
+    "macro_f1_ci95": [
+      0.7701217353158606,
+      0.814170219993804
+    ]
+  },
+  "unique_scans": {
+    "n": 1347,
+    "accuracy": 0.8129175946547884,
+    "macro_precision": 0.8082193406130966,
+    "macro_recall": 0.8036721923883672,
+    "macro_f1": 0.7932275028060798,
+    "weighted_precision": 0.8252686661408025,
+    "weighted_recall": 0.8129175946547884,
+    "weighted_f1": 0.8076589902494729,
+    "accuracy_ci95": [
+      0.7906458797327395,
+      0.8337045285820341
+    ],
+    "macro_f1_ci95": [
+      0.7699796694385767,
+      0.8159686981633704
+    ]
+  },
+  "label_conflict_images": 6,
+  "label_conflict_errors": 4
+}

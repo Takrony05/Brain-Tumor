@@ -1,0 +1,2 @@
+model_a,model_b,n,a_right_b_wrong,a_wrong_b_right,p_value
+cnn_baseline_100ep,mobilenetv2,1497,17,170,6.283877904532585e-33
